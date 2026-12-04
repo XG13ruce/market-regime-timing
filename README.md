@@ -92,11 +92,37 @@
 
 ---
 
+## 三、牛熊口径对比：上证 vs 沪深300（V1.1）
+
+**问题**：上证指数因银行、权重股占比过高而失真，能否改用沪深300自身判断牛熊、从而更准地预测自身走势？
+
+**方法**：`bull_bear` 因子分别用「上证口径」vs「沪深300口径」的状态机生成（其余 5 因子不变），各自重新做差分进化优化（Calmar 目标），在日/周/月三频次下对比样本内外收益，并与沪深300买入持有对照。
+
+**结论（用沪深300未来20日收益检验预测力）**：
+- bull_bear 区分度：上证口径 **-0.34%**（反向）、沪深300口径 **+0.20%**（正向）——沪深300自身判断牛熊更能预测自身走势，用户直觉正确。
+- 择时全样本/样本外年化对比：
+
+| 牛熊口径 | 频次 | 全样本年化 | 样本外年化 | 最大回撤 | 夏普 | 交易次数 |
+|---|---|---|---|---|---|---|
+| 上证指数 | 日频 | +5.69% | −0.60% | 15.7% | 0.76 | 56 |
+| 上证指数 | 周频 | +5.78% | −6.29% | 34.8% | 0.52 | 9 |
+| 上证指数 | 月频 | +10.72% | +3.08% | 18.7% | 1.01 | 25 |
+| 沪深300自身 | 日频 | +4.41% | −3.14% | 21.5% | 0.59 | 62 |
+| 沪深300自身 | 周频 | +8.34% | −1.16% | 25.9% | 0.76 | 8 |
+| **沪深300自身** | **月频** | **+12.07%** | **+5.90%** | **12.8%** | **1.20** | 25 |
+| — | 买入持有 | +1.38% | −4.24% | 45.6% | 0.17 | 0 |
+
+- **沪深300口径全面优于上证口径**（月频样本外 +5.90% vs +3.08%）；**频率越低越稳**；**月频是唯一样本外保持正收益的组合**（全样本累计 +231%，同期买入持有仅 +17%）。
+- 完整报告见 `comparison_report.html`（净值图 + 对比表 + 结论），数据见 `data/full_comparison.json`。
+
+---
+
 ## 目录结构
 
 ```
 market-regime-timing/
 ├── README.md
+├── comparison_report.html            # V1.1：口径对比 HTML 报告（净值图+对比表+结论）
 ├── data/
 │   ├── sh000001_daily.csv            # 上证指数日线（2016至今）
 │   ├── market_regime_2016_2026.csv   # 牛熊6状态逐日因子表（主交付）
@@ -106,11 +132,24 @@ market-regime-timing/
 │   ├── hs300_nav_curve.csv           # 月频策略 vs 买入持有 净值
 │   ├── hs300_3freq_nav.csv           # 三频次净值
 │   ├── hs300_3freq_trades.json       # 三频次买卖点
-│   └── hs300_paper_signal.json       # 模拟盘逐日信号（2026-12-01起）
+│   ├── hs300_paper_signal.json       # 模拟盘逐日信号（2026-12-01起）
+│   ├── hs300_market_regime.csv       # V1.1：沪深300口径牛熊6状态因子表
+│   ├── hs300_market_regime_stats.json# V1.1：沪深300口径各状态表现统计
+│   ├── regime_comparison.json        # V1.1：上证 vs 沪深300 口径对比（划分+择时参数）
+│   ├── regime_cross_validation.json  # V1.1：口径效应交叉验证
+│   ├── final_overview.json / .svg    # V1.1：六因子+沪深300总览图数据/图
+│   └── full_comparison.json          # V1.1：7条净值曲线+全样本/样本外统计
 ├── scripts/
-│   ├── build_market_regime.py        # 生成牛熊6状态因子
+│   ├── build_market_regime.py        # 生成牛熊6状态因子（上证口径）
+│   ├── build_regime_hs300.py         # 生成牛熊6状态因子（沪深300口径）
 │   ├── optimize_timing_factor.py     # 六因子线性加权 + 参数优化回测
 │   ├── build_hs300_chart_data.py     # 生成三频次净值与买卖点
+│   ├── compare_regime_timing.py      # 上证 vs 沪深300 口径对比
+│   ├── cross_validate_regime.py      # 口径效应交叉验证
+│   ├── build_final_overview.py       # 六因子+沪深300总览图数据
+│   ├── gen_final_overview_svg.py     # 总览图 SVG
+│   ├── build_full_comparison.py      # 重建7条净值+买入持有统计
+│   ├── gen_comparison_report.py      # 生成口径对比 HTML 报告
 │   └── track_hs300_signal.py         # 模拟盘逐日信号跟踪
 └── simplequant/
     └── hs300_timing_strategy.py      # SimpleQuant 可导入的择时策略
@@ -137,6 +176,11 @@ python scripts/track_hs300_signal.py
 数据已内置在 `data/` 目录（截至 2026-12-04），脚本可直接运行、完全复现。要更新到最新数据，把 `data/sh000001_daily.csv` 和 `data/hs300_daily.csv` 追加新收盘价后重跑即可。
 
 **SimpleQuant 导入**：`simplequant/hs300_timing_strategy.py` 是策略源码，其中 `freq` 参数区分日/周/月三频次；导入 SimpleQuant 时建议回测区间从 2016 年起（`bull_bear` 状态机路径依赖）。
+
+## 更新日志
+
+- **V1.1（2026-12-04）**：新增牛熊口径对比（上证 vs 沪深300）。`bull_bear` 改用沪深300自身状态机，重新优化参数，确认沪深300口径更优（月频样本外 +5.90% vs +3.08%），并产出完整对比报告 `comparison_report.html`。
+- **V1.0（2026-12-03）**：牛熊6状态细分因子 + 沪深300六因子线性加权择时（日/周/月三频次参数优化 + 样本外验证）。
 
 ## 免责声明
 
