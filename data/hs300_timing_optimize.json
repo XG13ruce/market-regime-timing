@@ -1,0 +1,284 @@
+{
+  "index": "沪深300 sh000300",
+  "date_range": [
+    "2016-01-04",
+    "2026-12-03"
+  ],
+  "n_days": 2652,
+  "train_period": "2016-01 ~ 2021-12",
+  "test_period": "2022-01 ~ 2026-12",
+  "cost_per_side": 0.001,
+  "factors": {
+    "dev_pct": "年线偏离",
+    "tsmom_252": "252日动量",
+    "mom_60": "60日动量",
+    "mom_20": "20日动量",
+    "above_ma200": "200日线上方",
+    "bull_bear": "技术牛熊"
+  },
+  "baseline": {
+    "buy_hold_total": 0.1703,
+    "buy_hold_ann": 0.0151,
+    "buy_hold_test_ann": -0.0397
+  },
+  "results": {
+    "ret_only_daily": {
+      "objective": "纯收益最大化",
+      "freq": "daily",
+      "weights": {
+        "dev_pct": 0.121,
+        "tsmom_252": -0.644,
+        "mom_60": 0.344,
+        "mom_20": -0.395,
+        "above_ma200": -0.44,
+        "bull_bear": 0.32
+      },
+      "weight_names": {
+        "dev_pct": "年线偏离",
+        "tsmom_252": "252日动量",
+        "mom_60": "60日动量",
+        "mom_20": "20日动量",
+        "above_ma200": "200日线上方",
+        "bull_bear": "技术牛熊"
+      },
+      "buy_thresh": 1.333,
+      "sell_thresh": -1.146,
+      "train": {
+        "total_ret": 2.1273,
+        "ann_ret": 0.2173,
+        "mdd": 0.1349,
+        "sharpe": 1.48,
+        "trades": 7.0
+      },
+      "test": {
+        "total_ret": 0.0379,
+        "ann_ret": 0.0079,
+        "mdd": 0.348,
+        "sharpe": 0.1334,
+        "trades": 5.0
+      },
+      "full": {
+        "total_ret": 2.1686,
+        "ann_ret": 0.1158,
+        "mdd": 0.3786,
+        "sharpe": 0.8517,
+        "trades": 11.0
+      }
+    },
+    "ret_only_weekly": {
+      "objective": "纯收益最大化",
+      "freq": "weekly",
+      "weights": {
+        "dev_pct": 0.266,
+        "tsmom_252": -0.51,
+        "mom_60": 0.524,
+        "mom_20": -0.577,
+        "above_ma200": -0.203,
+        "bull_bear": 0.138
+      },
+      "weight_names": {
+        "dev_pct": "年线偏离",
+        "tsmom_252": "252日动量",
+        "mom_60": "60日动量",
+        "mom_20": "20日动量",
+        "above_ma200": "200日线上方",
+        "bull_bear": "技术牛熊"
+      },
+      "buy_thresh": 0.661,
+      "sell_thresh": -0.834,
+      "train": {
+        "total_ret": 1.9023,
+        "ann_ret": 0.2018,
+        "mdd": 0.1349,
+        "sharpe": 1.3671,
+        "trades": 15.0
+      },
+      "test": {
+        "total_ret": -0.3395,
+        "ann_ret": -0.084,
+        "mdd": 0.3872,
+        "sharpe": -0.5222,
+        "trades": 9.0
+      },
+      "full": {
+        "total_ret": 0.873,
+        "ann_ret": 0.0614,
+        "mdd": 0.4319,
+        "sharpe": 0.5,
+        "trades": 23.0
+      }
+    },
+    "ret_only_monthly": {
+      "objective": "纯收益最大化",
+      "freq": "monthly",
+      "weights": {
+        "dev_pct": 0.106,
+        "tsmom_252": -0.724,
+        "mom_60": -0.377,
+        "mom_20": 0.209,
+        "above_ma200": 0.424,
+        "bull_bear": -0.315
+      },
+      "weight_names": {
+        "dev_pct": "年线偏离",
+        "tsmom_252": "252日动量",
+        "mom_60": "60日动量",
+        "mom_20": "20日动量",
+        "above_ma200": "200日线上方",
+        "bull_bear": "技术牛熊"
+      },
+      "buy_thresh": -0.262,
+      "sell_thresh": -0.403,
+      "train": {
+        "total_ret": 1.5915,
+        "ann_ret": 0.1785,
+        "mdd": 0.1834,
+        "sharpe": 1.1941,
+        "trades": 19.0
+      },
+      "test": {
+        "total_ret": -0.0194,
+        "ann_ret": -0.0041,
+        "mdd": 0.3209,
+        "sharpe": 0.0661,
+        "trades": 7.0
+      },
+      "full": {
+        "total_ret": 1.3499,
+        "ann_ret": 0.0846,
+        "mdd": 0.3786,
+        "sharpe": 0.6096,
+        "trades": 25.0
+      }
+    },
+    "calmar_daily": {
+      "objective": "收益回撤比最大化",
+      "freq": "daily",
+      "weights": {
+        "dev_pct": 0.038,
+        "tsmom_252": -0.247,
+        "mom_60": -0.341,
+        "mom_20": -0.756,
+        "above_ma200": 0.491,
+        "bull_bear": -0.091
+      },
+      "weight_names": {
+        "dev_pct": "年线偏离",
+        "tsmom_252": "252日动量",
+        "mom_60": "60日动量",
+        "mom_20": "20日动量",
+        "above_ma200": "200日线上方",
+        "bull_bear": "技术牛熊"
+      },
+      "buy_thresh": 1.309,
+      "sell_thresh": 0.368,
+      "train": {
+        "total_ret": 0.8324,
+        "ann_ret": 0.1101,
+        "mdd": 0.0515,
+        "sharpe": 1.4022,
+        "trades": 30.0
+      },
+      "test": {
+        "total_ret": -0.1402,
+        "ann_ret": -0.0314,
+        "mdd": 0.2149,
+        "sharpe": -0.2058,
+        "trades": 32.0
+      },
+      "full": {
+        "total_ret": 0.5756,
+        "ann_ret": 0.0441,
+        "mdd": 0.2149,
+        "sharpe": 0.5946,
+        "trades": 62.0
+      }
+    },
+    "calmar_weekly": {
+      "objective": "收益回撤比最大化",
+      "freq": "weekly",
+      "weights": {
+        "dev_pct": 0.165,
+        "tsmom_252": -0.603,
+        "mom_60": 0.384,
+        "mom_20": -0.609,
+        "above_ma200": -0.279,
+        "bull_bear": 0.117
+      },
+      "weight_names": {
+        "dev_pct": "年线偏离",
+        "tsmom_252": "252日动量",
+        "mom_60": "60日动量",
+        "mom_20": "20日动量",
+        "above_ma200": "200日线上方",
+        "bull_bear": "技术牛熊"
+      },
+      "buy_thresh": 1.679,
+      "sell_thresh": -1.381,
+      "train": {
+        "total_ret": 1.456,
+        "ann_ret": 0.1676,
+        "mdd": 0.0802,
+        "sharpe": 1.3798,
+        "trades": 6.0
+      },
+      "test": {
+        "total_ret": -0.0539,
+        "ann_ret": -0.0117,
+        "mdd": 0.2559,
+        "sharpe": -0.0479,
+        "trades": 2.0
+      },
+      "full": {
+        "total_ret": 1.3237,
+        "ann_ret": 0.0834,
+        "mdd": 0.2585,
+        "sharpe": 0.7616,
+        "trades": 8.0
+      }
+    },
+    "calmar_monthly": {
+      "objective": "收益回撤比最大化",
+      "freq": "monthly",
+      "weights": {
+        "dev_pct": -0.134,
+        "tsmom_252": -0.556,
+        "mom_60": -0.408,
+        "mom_20": 0.056,
+        "above_ma200": 0.577,
+        "bull_bear": 0.414
+      },
+      "weight_names": {
+        "dev_pct": "年线偏离",
+        "tsmom_252": "252日动量",
+        "mom_60": "60日动量",
+        "mom_20": "20日动量",
+        "above_ma200": "200日线上方",
+        "bull_bear": "技术牛熊"
+      },
+      "buy_thresh": 0.591,
+      "sell_thresh": -0.062,
+      "train": {
+        "total_ret": 1.5308,
+        "ann_ret": 0.1737,
+        "mdd": 0.0802,
+        "sharpe": 1.6595,
+        "trades": 10.0
+      },
+      "test": {
+        "total_ret": 0.3295,
+        "ann_ret": 0.0621,
+        "mdd": 0.1284,
+        "sharpe": 0.6725,
+        "trades": 15.0
+      },
+      "full": {
+        "total_ret": 2.3646,
+        "ann_ret": 0.1222,
+        "mdd": 0.1284,
+        "sharpe": 1.2119,
+        "trades": 25.0
+      }
+    }
+  }
+}

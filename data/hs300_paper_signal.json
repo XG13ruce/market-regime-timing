@@ -1,0 +1,73 @@
+{
+  "index": "沪深300 sh000300",
+  "start": "2026-12-01",
+  "init_cash": 100000.0,
+  "latest_date": "2026-12-04",
+  "latest_close": 4005.79,
+  "records": [
+    {
+      "date": "2026-12-01",
+      "close": 4082.27,
+      "daily_score": 0.242,
+      "daily_signal": null,
+      "daily_pos": 0,
+      "daily_nav": 100000.0,
+      "weekly_score": -0.041,
+      "weekly_signal": null,
+      "weekly_pos": 0,
+      "weekly_nav": 100000.0,
+      "monthly_score": 0.279,
+      "monthly_signal": null,
+      "monthly_pos": 0,
+      "monthly_nav": 100000.0
+    },
+    {
+      "date": "2026-12-02",
+      "close": 4076.09,
+      "daily_score": 0.602,
+      "daily_signal": null,
+      "daily_pos": 0,
+      "daily_nav": 100000.0,
+      "weekly_score": 0.245,
+      "weekly_signal": null,
+      "weekly_pos": 0,
+      "weekly_nav": 100000.0,
+      "monthly_score": 0.231,
+      "monthly_signal": null,
+      "monthly_pos": 0,
+      "monthly_nav": 100000.0
+    },
+    {
+      "date": "2026-12-03",
+      "close": 4059.93,
+      "daily_score": 0.68,
+      "daily_signal": null,
+      "daily_pos": 0,
+      "daily_nav": 100000.0,
+      "weekly_score": 0.392,
+      "weekly_signal": null,
+      "weekly_pos": 0,
+      "weekly_nav": 100000.0,
+      "monthly_score": 0.212,
+      "monthly_signal": null,
+      "monthly_pos": 0,
+      "monthly_nav": 100000.0
+    },
+    {
+      "date": "2026-12-04",
+      "close": 4005.79,
+      "daily_score": 0.724,
+      "daily_signal": null,
+      "daily_pos": 0,
+      "daily_nav": 100000.0,
+      "weekly_score": 0.329,
+      "weekly_signal": null,
+      "weekly_pos": 0,
+      "weekly_nav": 100000.0,
+      "monthly_score": 0.317,
+      "monthly_signal": null,
+      "monthly_pos": 0,
+      "monthly_nav": 100000.0
+    }
+  ]
+}
